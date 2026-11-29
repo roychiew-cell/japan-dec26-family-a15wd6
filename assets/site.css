@@ -579,3 +579,7 @@ figcaption a,.photo-credit a{min-width:0;padding-top:15px;padding-bottom:15px;wh
 
 
 
+/* R19 (29 Nov 2026), orchestrator hot fix: an opened place row showed "Hide details" twice and the right one wrapped. One toggle, one line. */
+.place.accordion > summary::after,.place.accordion[open] > summary::after{content:none}
+details.place > summary{grid-template-columns:minmax(0,1fr) 68px}
+.place > summary .toggle{white-space:nowrap}
