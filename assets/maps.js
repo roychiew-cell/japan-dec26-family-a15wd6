@@ -14,7 +14,7 @@
  area?.addEventListener('change', () => { limit = 10; updateList(); });
  updateList();
  const status = document.querySelector('[data-basemap-status]');
- if (status) status.textContent = 'Pick an area, then a place. Each place opens in Google Maps.';
+ if (status) status.textContent = '';
  try {
   const response = await fetch(`assets/${host.dataset.map}.json`);
   if (!response.ok) throw new Error('Local data unavailable');
@@ -25,26 +25,34 @@
    const shown = pins.filter(locationPin => !select || select.value === 'all' || locationPin.group === select.value);
    for (const row of (document.querySelectorAll?.('[data-map-list-group]') || [])) row.hidden = Boolean(select && select.value !== 'all' && row.dataset.mapListGroup !== select.value);
    updateList();
-   const svg = make('svg'); svg.setAttribute('viewBox','0 0 800 400'); svg.setAttribute('role','img'); svg.setAttribute('aria-label',`${shown.length} saved locations. Use the saved-place list above for names and directions.`);
-   if (shown.length) {
-    const xs=shown.map(p=>p.lng), ys=shown.map(p=>p.lat);
-    const left=Math.min(...xs), right=Math.max(...xs), top=Math.max(...ys), bottom=Math.min(...ys);
-    const median = values => { const v=values.sort((a,b)=>a-b); return (v[Math.floor((v.length-1)/2)]+v[Math.ceil((v.length-1)/2)])/2; };
-    for (const [group,label] of [['osaka','Osaka'],['ise','Ise-Shima'],['nagoya','Nagoya'],['fuji','Mount Fuji'],['tokyo','Tokyo']]) {
-     const area=pins.filter(p=>(p.group===group || (group==='fuji' && p.group==='yamanaka')));
-     if (!area.length) continue;
-     const text=make('text');text.textContent=label;text.setAttribute('class','area-label');
-     const labelX=Math.max(8,Math.min(792,24+(median(area.map(p=>p.lng))-left)/Math.max(right-left,0.01)*752));
-     text.setAttribute('x',String(labelX));text.setAttribute('text-anchor',labelX>650?'end':labelX<150?'start':'middle');
-     text.setAttribute('y',String(Math.max(16,Math.min(390,24+(top-median(area.map(p=>p.lat)))/Math.max(top-bottom,0.01)*352-12))));svg.append(text);
+   const plots = [];
+   const countries = [['Japan', shown.filter(p => p.lat > 20)], ['Singapore', shown.filter(p => p.lat <= 20)]];
+   for (const [country, locations] of countries) {
+    if (!locations.length) continue;
+    const svg = make('svg'); svg.setAttribute('viewBox','0 0 800 440'); svg.setAttribute('role','img'); svg.setAttribute('aria-label', country + ' location illustration. Use the list above for directions.');
+    const panel=document.createElement('section'); const title=document.createElement('h3');title.className='map-plot-title';title.textContent=country;panel.append(title); const labels=document.createElement('div');labels.className='map-area-labels';
+    const xs=locations.map(p=>p.lng), ys=locations.map(p=>p.lat);
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.max(...ys),bottom=Math.min(...ys);
+    const point=p=>[90+(p.lng-left)/Math.max(right-left,0.01)*620, 100+(top-p.lat)/Math.max(top-bottom,0.01)*280];
+    for(const locationPin of locations){
+     const dot=make('circle'), [x,y]=point(locationPin);dot.setAttribute('cx',String(x));dot.setAttribute('cy',String(y));dot.setAttribute('r',locationPin.hotel?'8':'6');dot.setAttribute('class',locationPin.hotel?'locationPin hotel':'locationPin');dot.setAttribute('aria-hidden','true');svg.append(dot);
     }
-    for (const locationPin of shown) {
-     const a=make('a'); a.setAttribute('href',locationPin.href); a.setAttribute('target','_blank'); a.setAttribute('rel','noopener noreferrer');
-     const dot=make('circle'); dot.setAttribute('cx',String(24+(locationPin.lng-left)/Math.max(right-left,0.01)*752)); dot.setAttribute('cy',String(24+(top-locationPin.lat)/Math.max(top-bottom,0.01)*352)); dot.setAttribute('r',locationPin.hotel?'8':'6'); dot.setAttribute('class',locationPin.hotel?'locationPin hotel':'locationPin');
-     const title=make('title'); title.textContent=locationPin.name; dot.append(title); a.append(dot); svg.append(a);
-    }
+    const groups=[...new Set(locations.map(p=>p.group))];
+    // Labels use separate fixed lanes with leaders, so neighbouring cities do
+    // not collide even when their geographical positions are very close.
+    groups.sort((a,b)=>locations.filter(p=>p.group===a)[0].lng-locations.filter(p=>p.group===b)[0].lng);
+    // A single area needs no label beside the country heading.
+    // Orchestrator after S25 (1 Dec 2026): numbered areas. A number sits on each cluster in the plot and the same
+    // number names the area in the legend above it. (Leader lines to a separate text row pointed at nothing.)
+    const NAMES={osaka:'Osaka',ise:'Ise-Shima','ise-shima':'Ise-Shima',nagoya:'Nagoya',fuji:'Mount Fuji',yamanaka:'Lake Yamanaka',tokyo:'Tokyo',singapore:'Singapore',sg:'Singapore',road:'Road stops'};
+    if(groups.length>1)groups.forEach((group,index)=>{
+     const groupPins=locations.filter(p=>p.group===group);
+     const pts=groupPins.map(point);const x=pts.reduce((t,q)=>t+q[0],0)/pts.length;const y=Math.min(...pts.map(q=>q[1]));
+     const number=make('text');number.textContent=String(index+1);number.setAttribute('x',String(x));number.setAttribute('y',String(Math.max(y-16,34)));number.setAttribute('class','area-number');number.setAttribute('aria-hidden','true');svg.append(number);
+     const label=document.createElement('span');const badge=document.createElement('b');badge.textContent=String(index+1);label.append(badge,' ',NAMES[group]||group);labels.append(label);
+    });panel.append(labels);panel.append(svg);plots.push(panel);
    }
-   host.replaceChildren(svg);
+   host.replaceChildren(...plots);
    const count=document.querySelector('[data-map-count]'); if(count)count.textContent=`${shown.length} ${shown.length === 1 ? 'pin' : 'pins'}`;
   }
   select?.addEventListener('change',update); update();

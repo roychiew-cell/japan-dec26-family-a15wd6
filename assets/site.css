@@ -164,8 +164,6 @@ details.place .thumb{width:72px;aspect-ratio:1;object-fit:cover;border-radius:va
 .maplink{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-size:14px;font-weight:600;color:var(--link);text-decoration:none}
 .maplink:hover{text-decoration:underline}
 .toggle{font-size:13px;color:var(--muted)}
-.toggle::after{content:" +"}
-details[open] .toggle::after{content:" −"}
 .place-body{padding:0 0 var(--s5)}
 details.place.with-thumb .place-body{padding-left:calc(72px + var(--s4))}
 
@@ -216,7 +214,6 @@ details.place.with-thumb .place-body{padding-left:calc(72px + var(--s4))}
 .notes{margin-top:var(--s8);border-top:1px solid var(--rule)}
 .notes > summary{cursor:pointer;list-style:none;padding:var(--s4) 0;font-size:14px;font-weight:600;color:var(--muted);min-height:44px}
 .notes > summary::-webkit-details-marker{display:none}
-.notes > summary::after{content:" +"} .notes[open] > summary::after{content:" −"}
 .notes .notes-body{font-size:14px;color:var(--ink-2);padding-bottom:var(--s5)}
 
 /* ---------- 10. Footer ---------- */
@@ -266,8 +263,6 @@ main > .grid{margin-top:32px}
 .accordion{border:0;border-bottom:1px solid var(--rule);border-radius:0;margin:0;padding:0;background:transparent}
 .accordion > summary{cursor:pointer;padding:16px 0;min-height:44px;font-size:16px;list-style:none}
 .accordion > summary::-webkit-details-marker{display:none}
-.accordion > summary::after{content:' +';color:var(--muted)}
-.accordion[open] > summary::after{content:' −'}
 .detail-body{padding:0 0 24px}
 .notes-sources{margin-top:64px;border-top:1px solid var(--rule)}
 .notes-sources > summary{font-size:14px;font-weight:600;color:var(--muted)}
@@ -288,7 +283,6 @@ main > .grid{margin-top:32px}
 .place .chips b.chip{font-weight:600;color:var(--ink-2)}
 .place .why{font-size:15px;line-height:1.5;color:var(--ink-2);display:block}
 details.place > summary{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
-details.place > summary::after{content:none}
 .place > summary .actions{margin:0;gap:16px;font-size:14px}
 .place > summary .actions a{min-height:44px;display:inline-flex;align-items:center}
 .place > summary .verified-photo{display:block;max-width:88px}
@@ -336,14 +330,14 @@ body[data-kind="home"] main > .section{max-width:var(--wrap);margin-left:auto;ma
 details.place > summary{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 46px;column-gap:12px;row-gap:4px;padding:16px 0}
 .place > summary > .place-heading,.place > summary > .chips,.place > summary > .why{grid-column:1}
 .place > summary .park-card-meta{grid-column:1}.place > summary > .actions{grid-column:2;grid-row:1/4;display:flex;align-items:flex-end;justify-content:center;flex-direction:column}
-.place > summary > .toggle{grid-column:2;grid-row:4;font-size:12px;text-align:right}.place > summary .toggle::after{content:none}
+.place > summary > .toggle{grid-column:2;grid-row:4;font-size:12px;text-align:right}
 .place > summary .chips{line-height:1.5}.place > summary .park-card-meta .chips{margin:0}.place > summary .why{margin:0}
 .place .detail-body > .data-row{margin-top:16px}.place .detail-body{max-width:var(--read)}
 .category-chips{margin-top:24px}.chips a{min-height:44px}.group-head{margin-top:24px}
 
 .desk h2{margin:0 0 16px}.desk article > h2{font:600 19px/1.3 var(--serif);margin:12px 0}.desk article > span{font-size:14px;color:var(--muted)}
 .desk .facts dd p{margin:0}.desk .facts dt{font-size:13px}.desk-facts{margin-top:16px}
-[data-detail-answer] > summary{cursor:default}.place[data-detail-answer] > summary .toggle{display:none}.place[data-detail-answer] > summary::after{content:none}
+[data-detail-answer] > summary{cursor:default}.place[data-detail-answer] > summary .toggle{display:none}
 [data-detail-answer] > .detail-body{max-width:none}.hero{overflow:visible}.hero figure{min-width:0}.hero img{border-radius:0}
 @media(min-width:900px){.hero img{border-radius:6px}}
 .days .day-date{font-size:13px;line-height:1.4;color:var(--muted)}
@@ -356,7 +350,6 @@ details.place > summary{position:relative;display:grid;grid-template-columns:min
 .place[data-supply-answer] .why{white-space:normal;overflow:visible;text-overflow:clip;max-height:none}
 .trip-map > svg{width:100%;height:100%;background:var(--sunk)}.trip-map .pin{fill:var(--accent);stroke:var(--surface);stroke-width:2}.trip-map .pin.hotel{fill:var(--link)}
 .site-footer li a{min-height:44px;display:inline-flex;align-items:center}.day .links a{min-height:44px}
-.task-row > summary::after{content:" Details";font-size:13px}.task-row[open] > summary::after{content:" Close"}.notes-sources > summary::after{content:" +"}.notes-sources[open] > summary::after{content:" −"}
 
 /* Full-width phone heroes stay inside the viewport; text targets retain 44 px. */
 .hero{max-width:none;width:calc(100% + 2*var(--gutter))}.maplink{min-width:44px}.subnav a{min-width:44px}.site-footer li a{min-width:44px}
@@ -389,12 +382,6 @@ details.place > summary{position:relative;display:grid;grid-template-columns:min
 .home-route .row-end .status{font-size:12px;white-space:nowrap}
 .home-route .panel .notice{padding-block:8px}
 .home-guide .index-card svg{display:none}
-.weather-row > summary{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 0}
-.weather-row summary > span{grid-column:1/-1;font-size:13px;color:var(--muted)}
-.weather-row summary h2{font-size:21px}
-.weather-row summary p{margin:0;font-size:16px}
-.weather-row summary::after{grid-column:1/-1;font-size:13px}
-.weather-row .detail-body{padding-top:16px}
 .cost-summary{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
 .cost-summary th,.cost-summary td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:12px 8px}
 .cost-summary th{font-weight:500}.cost-summary thead{color:var(--muted)}
@@ -407,11 +394,9 @@ details.place > summary{position:relative;display:grid;grid-template-columns:min
 .todo-item .task-when{grid-column:1;font-size:13px;color:var(--muted);margin:4px 0 0 32px}
 .todo-item > details{display:contents}.todo-item > details > summary{grid-column:2;font-size:13px;padding:0;min-height:44px}
 .todo-item > details > .detail-body{grid-column:1/-1;padding:16px 0}
-.todo-item > details > summary::after{content:' +'}
-.todo-item > details[open] > summary::after{content:' −'}
 .todo-item > details:not([open]) > .detail-body{display:none}
 .related{margin-top:24px;font-size:14px}.related a{display:inline-flex;align-items:center;min-height:44px}
-.hotel-meta .status{white-space:nowrap;font-size:14px}
+.hotel-meta .status{font-size:14px;margin-left:8px}
 .shop-actions{margin-top:16px}.list-caption{margin:16px 0}
 .trip-map .locationPin{fill:var(--accent);stroke:var(--surface);stroke-width:2}
 .trip-map .locationPin.hotel{fill:var(--link)}
@@ -446,8 +431,6 @@ details.place > summary{position:relative;display:grid;grid-template-columns:min
 .shop-facts a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
 .shop-name{font-weight:600;margin-top:16px}
 .shop-access{margin-top:16px}
-.weather-row summary > strong{grid-column:1;grid-row:2;font:600 21px/1.2 var(--serif)}
-.weather-row summary > span:last-child{grid-column:2;grid-row:1/3;align-self:center;font-size:16px;color:var(--ink)}
 @media(max-width:899px){
  .home-guide .card-copy{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}
  .home-guide .index-card strong{margin:0}
@@ -486,9 +469,6 @@ figcaption.photo-credit a,.cover .credit a{display:inline;padding:14px 0;margin:
  body[data-page="eat-road-stops.html"] details.place > summary,body[data-page="do-parks-and-animals.html"] details.place > summary{padding:10px 0}
 }
 .todo-item > details > summary{grid-column:1/-1;margin-left:32px;justify-self:start}
-.weather-row summary > span:nth-child(3){grid-column:2;grid-row:1/3;align-self:center;font-size:16px;color:var(--ink)}
-.weather-row summary > .weather-label{grid-column:1/-1;grid-row:3;font-size:13px;color:var(--muted);justify-self:start}
-.weather-row > summary::after{content:none}
 @media(max-width:639px){
  .cost-summary th:first-child{width:100%}
  body[data-page="index.html"] .cover img{height:220px}
@@ -501,7 +481,6 @@ figcaption.photo-credit a,.cover .credit a{display:inline;padding:14px 0;margin:
 .cards .photo-credit a,.rows .photo-credit a,.place > summary .verified-photo .photo-credit a{display:inline;padding:14px 0;margin:-14px 0;min-width:0;line-height:inherit}
 body[data-page="stay-hotel-singapore-28.html"] .desk-facts > div{padding:8px 0}
 body[data-page="stay-hotel-nagoya.html"] .desk-facts > div{padding:8px 0}
-.weather-row summary > span.weather-label{grid-column:1/-1;grid-row:3;font-size:13px;color:var(--muted);align-self:start}
 
 /* S21: visible current state, quiet jump links without script. */
 .chips [data-filter]{background:transparent;color:var(--ink-2);border:1px solid var(--rule-strong)}
@@ -517,21 +496,12 @@ body[data-page="stay-hotel-nagoya.html"] .hero img{object-position:top}
 
 /* S22: compact answer rows and consistent disclosure actions. */
 .home-route .panel{align-self:start}
-.accordion > summary::after,.notes > summary::after,.task-row > summary::after{content:" Details";font-size:13px;color:var(--muted)}
-.accordion[open] > summary::after,.notes[open] > summary::after,.task-row[open] > summary::after{content:" Hide details"}
-.place > summary::after{content:none}
 .place > summary .toggle{font-size:0}
-.place > summary .toggle::after{content:"Details";font-size:12px}
-.place[open] > summary .toggle::after{content:"Hide details"}
-.weather-row > summary::after{content:"Details";grid-column:1/-1;justify-self:end}
-.weather-row[open] > summary::after{content:"Hide details"}
 .todo-item{padding:2px 0;grid-template-columns:minmax(0,1fr) auto}
 .todo-item > label{padding:4px 0}
 .todo-item > .task-when{grid-column:1;grid-row:2;margin:0 0 0 32px;font-size:12px;align-self:center}
 .todo-item > details{display:contents;margin:0}
 .todo-item > details > summary{grid-column:2;grid-row:2;margin:0;justify-self:end;font-size:0;min-height:44px;display:flex;align-items:center}
-.todo-item > details > summary::after{content:"Details";font-size:12px}
-.todo-item > details[open] > summary::after{content:"Hide details"}
 .todo-item > details > .detail-body{grid-column:1/-1}
 .booking-list > details > summary > .status,.task-row > summary > .status{display:block;margin-top:6px;width:fit-content}
 .subtabs{mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 18px),transparent);padding-right:18px}
@@ -539,7 +509,6 @@ body[data-page="stay-hotel-nagoya.html"] .hero img{object-position:top}
 .cost-list{margin:24px 0}
 .cost-list > details,.cost-subtotal{border-bottom:1px solid var(--rule);padding:12px 0}
 .cost-list summary,.cost-subtotal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px 16px;font-size:14px}
-.cost-list summary::after{grid-column:1/-1;justify-self:end}
 .cost-dates{display:block;color:var(--muted);font-size:12px;font-weight:400}
 .car-secondary{margin:8px 0}.car-secondary > summary{padding:12px 0}
 .map-heading{font-size:20px;margin-top:24px}
@@ -552,9 +521,6 @@ body[data-page="stay-hotel-nagoya.html"] .hero img{object-position:top}
  body[data-page="do-hello-kitty.html"] main > section{margin-top:24px}
  body[data-page="do-hello-kitty.html"] .place > summary{padding:8px 0}
 }
-
-/* S23: one Disney toggle, readable credits and phone link targets. */
-body[data-page="do-park-disneysea.html"] .place[open] > summary::after{content:none}
 .days .links{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:0}
 .days .links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 0;margin:0}
 figcaption a,.photo-credit a{min-width:0;padding-top:15px;padding-bottom:15px;white-space:normal}
@@ -568,6 +534,160 @@ figcaption a,.photo-credit a{min-width:0;padding-top:15px;padding-bottom:15px;wh
 }
 .js [data-saved-list] [hidden]{display:none}
 
+
+details.place > summary{grid-template-columns:minmax(0,1fr) 68px}
+.place > summary .toggle{white-space:nowrap}
+
+/* S24: one disclosure action component, shared by every native summary. */
+summary{display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;gap:8px 16px;align-items:start;min-height:44px;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Details";grid-column:var(--summary-action-column,2);grid-row:1;align-self:start;justify-self:end;display:flex;align-items:flex-start;min-height:0;padding-top:4px;white-space:nowrap;font:500 12px/1.4 var(--sans);color:var(--muted)}
+details[open] > summary::after{content:"Hide details"}
+summary[data-toggle-label-only]::after{content:none}
+summary > :not(.actions){grid-column:1}
+.legacy-toggle{display:none!important}
+.place > summary > .actions{grid-column:1;grid-row:auto;align-items:start;justify-content:start;flex-direction:row}
+.source-anchor,.category-anchor,.source-task-marker{display:none!important}
+/* Reading columns and restored space under section rules. */
+.standfirst,.intro,.notice,.practical-answer,.route-key,.route-codes,.why,.read,main > p,.source-block p{max-width:720px}
+.section,.section + .section{padding-top:24px;margin-top:32px}
+.panel.section,.panel{padding:24px!important}
+.brand{display:inline-flex;align-items:center;min-height:44px;gap:.28em}
+.status{display:inline-flex!important;align-items:center;gap:6px;white-space:normal;max-width:100%}.status::before{flex:none}
+.chip + .status{margin-left:8px}
+.section.desk{padding-top:24px;margin-top:32px}
+.desk .desk-facts > div{padding:12px 0!important}
+.desk .actions{gap:16px;display:flex}
+.desk .facts dd{font-size:16px;font-weight:400}
+.compact-text-index{display:flex;flex-wrap:wrap;gap:0 24px;margin:16px 0 24px;max-width:860px}
+.compact-text-index > *{flex:1 1 240px}
+.compact-text-index .text-index-card{display:block!important;border-bottom:1px solid var(--rule);padding:16px 0}
+.compact-text-index .index-card,.compact-text-index > .index-card{display:block!important;border-top:1px solid var(--rule);padding:16px 0!important}
+.compact-text-index .index-card{grid-column:1/-1!important;border:0}
+.inline-facts{display:block}.inline-facts > span,.inline-facts > strong{display:inline;margin:0}.table-key{display:flex;flex-wrap:wrap;gap:8px 16px}
+.labelled-fact{display:grid;gap:4px;margin:16px 0;max-width:720px}
+.fact-label{display:block;font:500 13px/1.5 var(--sans);color:var(--muted)}
+.facts.seat-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px}
+.seat-fact dt{font-size:13px;color:var(--muted)}
+.seat-fact dd{margin:0;font-variant-numeric:tabular-nums}
+.cost-note{display:block}.cost-amount .cost-note{display:inline}
+.amount-explanation{display:block;font-size:12px;color:var(--muted)}
+.cost-head{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;padding:12px 84px 12px 0;border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.cost-list summary{grid-template-columns:1.3fr 1fr 1fr max-content!important}
+.cost-list summary > span{grid-column:auto}
+.cost-list summary > span:nth-child(2),.cost-subtotal > span:nth-child(2),.cost-head > span:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.cost-list summary{--summary-action-column:4}
+.cost-update{grid-column:1/4!important}
+body[data-page="do-park-fuji-safari.html"] img[data-hero]{object-position:center top;aspect-ratio:3/2}
+body[data-page="stay-hotel-osaka.html"] img[data-hero]{object-position:center top}
+.chips:has([data-filter]){position:relative;mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);padding-right:24px}
+.chips.at-scroll-end:has([data-filter]){mask-image:none}
+@media(min-width:900px){.booking-list > details > summary{padding:16px 0}.booking-list summary > .status{margin-top:4px}.todo-item{max-width:860px}.cost-head{display:grid}}
+@media(max-width:899px){.cost-head{display:none}.cost-list summary{grid-template-columns:minmax(0,1fr) max-content!important}.cost-list summary > span{grid-column:1!important;text-align:left!important}.cost-list summary{--summary-action-column:2}.compact-text-index{display:block}}
+.trip-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.trip-map .map-leader{stroke:var(--muted);stroke-width:1}
+.trip-map .area-label{font-size:20px}
+.amount-explanation{grid-column:1/4!important}
+.source-delimiter{display:none}
+.luggage-steps{max-width:720px;padding-left:24px}.luggage-steps > li{padding:12px 0}.luggage-steps h3{font-size:18px;margin:0 0 8px}
+
+.field-sequence{display:grid;gap:8px}.data-row dd > .labelled-fact{margin:8px 0}.data-row dd strong{font-size:13px;color:var(--muted)}
+
+.todo-item > details > summary{font-size:14px;grid-column:1/-1;grid-row:auto;justify-self:stretch;width:100%;margin:0}
+/* Credit punctuation is adjacent to its caption. */
+.photo-description{margin-right:0}
+@media(min-width:900px){
+}
+.day h2,.day h3{font:600 19px/1.3 var(--serif);margin:0}
+.compact-text-index > .index-card{border:0;border-bottom:1px solid var(--rule)}
+
+
+.rows,[data-place-list],.booking-list,.todo-group,.cost-list,.cost-head{max-width:860px}
+/* S25: shared named fields; the summary supplies the 44 px target. */
+.todo-item > details > summary{padding-left:32px;align-items:center}
+.todo-item > details > summary::after{align-self:center;padding-top:0}
+.index-card .card-copy{display:grid;gap:8px;min-width:0}
+.photo-index-card{max-width:480px}
+.photo-index-card .photo-credit{min-height:2.9em}
+.weather-row{max-width:720px}
+.weather-row > summary{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 16px;padding:12px 0;--summary-action-column:2}
+.weather-city{grid-column:1;grid-row:1;font:600 21px/1.3 var(--serif)}
+.weather-date{grid-column:1;grid-row:2;font-size:13px;color:var(--muted)}
+.weather-figures{grid-column:1;grid-row:3;display:grid;gap:4px}
+.temperature-label{font-size:12px;color:var(--muted)}
+.weather-description{grid-column:1;grid-row:4;font-size:13px;color:var(--muted)}
+.cost-list,.cost-head,.cost-subtotal{--cost-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 84px}
+.cost-head,.cost-list summary,.cost-subtotal{grid-template-columns:var(--cost-columns)!important;gap:8px 16px;padding-right:0}
+.cost-list summary::after{grid-column:4}.cost-head > span:nth-child(3),.cost-list summary > span:nth-child(3){grid-column:3}
+.cost-subtotal > span:nth-child(2){grid-column:2}
+.doc-link{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.doc-name{overflow-wrap:anywhere}
+.doc-folder{grid-column:2;color:var(--muted);font-size:12px}
+.directory-links{list-style:none;padding:0;margin:0}.directory-links a{display:flex;align-items:center;min-height:44px;padding:8px 0;box-sizing:border-box}
+.drive-glance > p{max-width:720px}
+.facts .room-fact{grid-column:1/-1}
+.shop-facts dd p{margin:0}.shop-facts dd .when{font-size:inherit;color:inherit}
+.place > .detail-body{padding-top:16px}
+[data-map-list-group]{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+[data-map-list-group] > a{min-width:0}
+.map-plot-title{font-size:16px;margin:0 0 8px}.map-area-labels{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;line-height:1.5}
+.subtabs,.chips:has([data-filter]){--fade-left:#000;--fade-right:#000;mask-image:linear-gradient(to right,var(--fade-left),#000 24px,#000 calc(100% - 24px),var(--fade-right))}
+.subtabs.has-left-overflow,.chips.has-left-overflow{--fade-left:transparent}
+.subtabs:not(.at-scroll-end),.chips:has([data-filter]):not(.at-scroll-end){--fade-right:transparent}
+.subtabs.at-scroll-end,.chips.at-scroll-end:has([data-filter]){mask-image:linear-gradient(to right,var(--fade-left),#000 24px,#000 calc(100% - 24px),var(--fade-right))}
+@media(max-width:899px){
+ .cost-head.field-sequence,.cost-head{display:none!important}
+ .cost-list summary{grid-template-columns:minmax(0,1fr) max-content!important}
+ .cost-subtotal{grid-template-columns:minmax(0,1fr)!important}.cost-subtotal > span:nth-child(2){grid-column:1}
+ .cost-list summary::after{grid-column:2}
+}
+@media(min-width:900px){
+ .weather-row > summary{grid-template-columns:minmax(0,1fr) 180px max-content;--summary-action-column:3}
+ .weather-city{grid-column:1;grid-row:1}.weather-date{grid-column:1;grid-row:2}
+ .weather-figures{grid-column:2;grid-row:1/4;align-self:start}.weather-description{grid-column:1;grid-row:3}
+ .booking-list > details > summary{grid-template-columns:minmax(0,1fr) 160px 130px max-content;--summary-action-column:4;align-items:start}
+ .booking-name{grid-column:1}.booking-date{grid-column:2}.booking-list summary > .status{grid-column:3;margin:0}
+ .todo-item{grid-template-columns:minmax(0,1fr) 220px 150px;align-items:center}
+ .todo-item > .todo-label{grid-column:1;grid-row:1}.todo-item > .task-when{grid-column:2;grid-row:1;margin:0}
+ .todo-item > details > summary{grid-column:3;grid-row:1;padding-left:0}
+}
+
+img[data-pixel-width="321"]{max-width:min(100%,321px)}
+img[data-pixel-width="480"]{max-width:min(100%,480px)}
+img[data-pixel-width="640"]{max-width:min(100%,640px)}
+img[data-pixel-width="704"]{max-width:min(100%,704px)}
+img[data-pixel-width="768"]{max-width:min(100%,768px)}
+img[data-pixel-width="800"]{max-width:min(100%,800px)}
+img[data-pixel-width="864"]{max-width:min(100%,864px)}
+img[data-pixel-width="900"]{max-width:min(100%,900px)}
+img[data-pixel-width="960"]{max-width:min(100%,960px)}
+img[data-pixel-width="1200"]{max-width:min(100%,1200px)}
+img[data-pixel-width="1280"]{max-width:min(100%,1280px)}
+.doc-link:has(.doc-folder) .doc-name{display:contents}.doc-link .doc-filename{grid-column:2;grid-row:1}.doc-link .doc-folder{grid-column:2;grid-row:2}
+/* Orchestrator after S25 (1 Dec 2026): the generic `summary{grid-template-columns:…!important}` and `summary > :not(.actions){grid-column:1}` rules
+   beat the desktop Weather and Bookings layouts, so on desktop the Weather fields were drawn on top of each other. */
+@media(min-width:900px){
+ .weather-row > summary{grid-template-columns:minmax(0,1fr) 180px max-content!important}
+ .weather-row > summary > .weather-figures{grid-column:2;grid-row:1 / span 3}
+ .booking-list > details > summary{grid-template-columns:minmax(0,1fr) 160px 130px max-content!important}
+ .booking-list > details > summary > .booking-date{grid-column:2;grid-row:1}
+ .booking-list > details > summary > .status{grid-column:3;grid-row:1;margin:0}
+}
+/* Orchestrator after S25: luggage size labels were still glued on phones ("Small case120 cm"). */
+.luggage-size > span{display:block}.luggage-size > span + span{font-weight:400;font-size:13px;color:var(--muted)}
+/* Orchestrator after S25: maps. The plots are sections now, so the fixed 360 px box let the drawings spill over the
+   footer; each plot sizes itself. Area numbers in the plot match the numbered legend. List rows read "Name · type" as
+   ordinary text (the flex row pushed the type to the far edge and broke "Drugstore" in two). */
+.trip-map{height:auto;border:0;align-items:start}
+.trip-map > section > svg{display:block;width:100%;height:auto;background:var(--sunk);border:1px solid var(--rule)}
+.trip-map .area-number{fill:var(--ink);font:600 30px var(--sans);text-anchor:middle;paint-order:stroke;stroke:var(--sunk);stroke-width:7px}
+.map-area-labels{margin:0 0 8px}.map-area-labels b{display:inline-block;min-width:1.5em;text-align:center;font-weight:600;border:1px solid var(--rule-strong,var(--rule));border-radius:999px;margin-right:2px}
+#saved-pins ul{list-style:none;margin:0;padding:0}
+[data-map-list-group]{display:block;padding:10px 0;border-bottom:1px solid var(--rule);overflow-wrap:normal;color:var(--ink-2)}
+[data-map-list-group][hidden]{display:none}
+#saved-pins [data-map-list-group] > a{display:inline;padding:0;min-height:0}
+/* Orchestrator after S25: the 480 px cap is for hub photo cards only; it had also shrunk the hotel and city rows to 480 px on desktop. */
+.rows .photo-index-card{max-width:none}
 /* S8: final print palette overrides both screen colour preferences. */
 @media print{
  :root{--accent:#1a1d21;--accent-ink:#1a1d21;--bg:#ffffff;--info:#1a1d21;--ink:#1a1d21;--ink-2:#1a1d21;--link:#1a1d21;--muted:#1a1d21;--ok:#1a1d21;--open:#1a1d21;--rule:#1a1d21;--rule-strong:#1a1d21;--sunk:#ffffff;--surface:#ffffff;--warn:#1a1d21;color-scheme:light}
@@ -575,11 +695,3 @@ figcaption a,.photo-credit a{min-width:0;padding-top:15px;padding-bottom:15px;wh
  html,body,a,.primary-nav a.section-active,.subtabs a.section-active,.day-date,.day-topic,.intro,.meta,.subtle,.when,.source,.fx,.chip,.status,.status.confirmed,.status.booked,.status.reserved,.status.not-confirmed,.status.optional,.status.unverified,.source-block .status,.source-block .food-sub,.button.primary,.actions .button+.button,.footer{color:#14202b!important;background-color:#ffffff!important}
  .route-figure text,.route-figure .route-date{fill:#14202b!important}
 }
-
-
-
-
-/* R19 (29 Nov 2026), orchestrator hot fix: an opened place row showed "Hide details" twice and the right one wrapped. One toggle, one line. */
-.place.accordion > summary::after,.place.accordion[open] > summary::after{content:none}
-details.place > summary{grid-template-columns:minmax(0,1fr) 68px}
-.place > summary .toggle{white-space:nowrap}

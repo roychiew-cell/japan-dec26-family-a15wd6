@@ -118,10 +118,29 @@ if (tripDays.length) {
  if (next) next.classList.add('next');
 }
 
-// Fade only while more sub-navigation remains to the right.
-for (const nav of document.querySelectorAll('.subtabs')) {
-  const updateFade = () => nav.classList.toggle('at-scroll-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2);
+// Keep current labels whole and signal overflow at both edges.
+for (const nav of document.querySelectorAll('.subtabs, .chips:has([data-filter])')) {
+  const updateFade = () => {
+    nav.classList.toggle('at-scroll-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2);
+    nav.classList.toggle('has-left-overflow', nav.scrollLeft > 1);
+  };
+  const position = current => {
+    if (!current) return;
+    const left = current.offsetLeft - nav.offsetLeft;
+    let target = Math.min(Math.max(0, nav.scrollWidth - nav.clientWidth), Math.max(0, left - (nav.clientWidth - current.offsetWidth) / 2));
+    // Snap the left edge to a complete neighbour whenever the current item fits.
+    const labels = [...nav.querySelectorAll('a, button')];
+    const neighbour = labels.filter(item => item.offsetLeft - nav.offsetLeft <= target).pop();
+    if (neighbour) {
+      const boundary = neighbour.offsetLeft - nav.offsetLeft;
+      if (left + current.offsetWidth - boundary <= nav.clientWidth) target = boundary;
+    }
+    nav.scrollLeft = target;
+    updateFade();
+  };
   nav.addEventListener('scroll', updateFade, {passive:true});
   window.addEventListener('resize', updateFade);
+  position(nav.querySelector('[aria-current="page"], [aria-current="true"]'));
+  nav.addEventListener('click', () => position(nav.querySelector('[aria-current="true"]')));
   updateFade();
 }
