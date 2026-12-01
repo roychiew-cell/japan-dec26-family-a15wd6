@@ -539,12 +539,12 @@ details.place > summary{grid-template-columns:minmax(0,1fr) 68px}
 .place > summary .toggle{white-space:nowrap}
 
 /* S24: one disclosure action component, shared by every native summary. */
-summary{display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;gap:8px 16px;align-items:start;min-height:44px;list-style:none;cursor:pointer}
+summary{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px 16px;align-items:start;min-height:44px;list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"Details";grid-column:var(--summary-action-column,2);grid-row:1;align-self:start;justify-self:end;display:flex;align-items:flex-start;min-height:0;padding-top:4px;white-space:nowrap;font:500 12px/1.4 var(--sans);color:var(--muted)}
 details[open] > summary::after{content:"Hide details"}
 summary[data-toggle-label-only]::after{content:none}
-summary > :not(.actions){grid-column:1}
+.place > summary > :not(.actions){grid-column:1}
 .legacy-toggle{display:none!important}
 .place > summary > .actions{grid-column:1;grid-row:auto;align-items:start;justify-content:start;flex-direction:row}
 .source-anchor,.category-anchor,.source-task-marker{display:none!important}
@@ -664,7 +664,7 @@ img[data-pixel-width="960"]{max-width:min(100%,960px)}
 img[data-pixel-width="1200"]{max-width:min(100%,1200px)}
 img[data-pixel-width="1280"]{max-width:min(100%,1280px)}
 .doc-link:has(.doc-folder) .doc-name{display:contents}.doc-link .doc-filename{grid-column:2;grid-row:1}.doc-link .doc-folder{grid-column:2;grid-row:2}
-/* Orchestrator after S25 (1 Dec 2026): the generic `summary{grid-template-columns:…!important}` and `summary > :not(.actions){grid-column:1}` rules
+/* Orchestrator after S25 (1 Dec 2026): the generic `summary{grid-template-columns:…!important}` and `.place > summary > :not(.actions){grid-column:1}` rules
    beat the desktop Weather and Bookings layouts, so on desktop the Weather fields were drawn on top of each other. */
 @media(min-width:900px){
  .weather-row > summary{grid-template-columns:minmax(0,1fr) 180px max-content!important}
@@ -688,6 +688,12 @@ img[data-pixel-width="1280"]{max-width:min(100%,1280px)}
 #saved-pins [data-map-list-group] > a{display:inline;padding:0;min-height:0}
 /* Orchestrator after S25: the 480 px cap is for hub photo cards only; it had also shrunk the hotel and city rows to 480 px on desktop. */
 .rows .photo-index-card{max-width:none}
+/* R22 postfix */
+li.inline-facts{display:list-item}
+#saved-pins [data-map-list-group] > a{display:inline-block;padding:10px 0;margin:-10px 0;min-height:44px}
+.booking-list .detail-body span.subtle,.booking-list .detail-body span.source{display:block;margin-top:4px}
+body[data-page="admin-deadlines.html"] .detail-body span.source + span.source,body[data-page="admin-deadlines.html"] .detail-body span.subtle{display:block}
+body[data-page="admin-deadlines.html"] article{margin-bottom:28px}
 /* S8: final print palette overrides both screen colour preferences. */
 @media print{
  :root{--accent:#1a1d21;--accent-ink:#1a1d21;--bg:#ffffff;--info:#1a1d21;--ink:#1a1d21;--ink-2:#1a1d21;--link:#1a1d21;--muted:#1a1d21;--ok:#1a1d21;--open:#1a1d21;--rule:#1a1d21;--rule-strong:#1a1d21;--sunk:#ffffff;--surface:#ffffff;--warn:#1a1d21;color-scheme:light}
@@ -695,3 +701,21 @@ img[data-pixel-width="1280"]{max-width:min(100%,1280px)}
  html,body,a,.primary-nav a.section-active,.subtabs a.section-active,.day-date,.day-topic,.intro,.meta,.subtle,.when,.source,.fx,.chip,.status,.status.confirmed,.status.booked,.status.reserved,.status.not-confirmed,.status.optional,.status.unverified,.source-block .status,.source-block .food-sub,.button.primary,.actions .button+.button,.footer{color:#14202b!important;background-color:#ffffff!important}
  .route-figure text,.route-figure .route-date{fill:#14202b!important}
 }
+
+/* S26: one shared nested field row and a single opened-body interval. */
+.source-field{display:block;margin:0 0 8px}.source-field:last-child{margin-bottom:0}
+.place[open] > summary{padding-bottom:0}
+.place > .detail-body{padding-top:14px}
+.place > .detail-body > :first-child{margin-top:0}
+[hidden],template{display:none!important}
+@media(min-width:900px){body[data-page="eat.html"] .photo-index-card .photo-credit{min-height:calc(2.9em + 4px)}}
+.archive-budget .source-block{display:inline}
+.archive-budget .source-block p{display:inline;margin:0}
+/* Only prices flow inline; source shop hours remain separate fields. */
+body[data-page^="do-baby-"] .place > .detail-body .source-block > span > .fx{display:block;margin-top:8px}
+.place[open] > .detail-body > .source-block:first-of-type > :first-child{margin-top:0}
+
+.source-field > strong,.source-field > b,.labelled-fact > .fact-label{margin-right:.35em}
+/* The Map target keeps its 44 px hit area above the text, leaving one gap below. */
+.place[open] > summary .actions .maplink{align-items:flex-end}
+.place[open] > .detail-body{padding-top:12px}
