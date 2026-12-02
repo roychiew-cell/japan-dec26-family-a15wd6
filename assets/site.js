@@ -141,6 +141,6 @@ for (const nav of document.querySelectorAll('.subtabs, .chips:has([data-filter])
   nav.addEventListener('scroll', updateFade, {passive:true});
   window.addEventListener('resize', updateFade);
   position(nav.querySelector('[aria-current="page"], [aria-current="true"]'));
-  nav.addEventListener('click', () => position(nav.querySelector('[aria-current="true"]')));
+  // A tapped label stays under the finger; the row is positioned once, on load.
   updateFade();
 }

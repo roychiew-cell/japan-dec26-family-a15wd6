@@ -694,6 +694,13 @@ li.inline-facts{display:list-item}
 .booking-list .detail-body span.subtle,.booking-list .detail-body span.source{display:block;margin-top:4px}
 body[data-page="admin-deadlines.html"] .detail-body span.source + span.source,body[data-page="admin-deadlines.html"] .detail-body span.subtle{display:block}
 body[data-page="admin-deadlines.html"] article{margin-bottom:28px}
+/* iPhone scroll fix, 2 Dec 2026. Removes effects iOS Safari can repaint late while the page scrolls:
+   the top-bar blur, the edge-fade masks on sub-tab and filter rows, and up/down scrolling inside
+   sideways rows. The bottom bar keeps its place and gains a solid apron below it. */
+.site-header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+.subtabs,.chips{-webkit-mask-image:none!important;mask-image:none!important}
+.subnav,.category-chips,.gallery,.photo-gallery{overflow-y:hidden}
+.tabbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:var(--surface);pointer-events:none}
 /* S8: final print palette overrides both screen colour preferences. */
 @media print{
  :root{--accent:#1a1d21;--accent-ink:#1a1d21;--bg:#ffffff;--info:#1a1d21;--ink:#1a1d21;--ink-2:#1a1d21;--link:#1a1d21;--muted:#1a1d21;--ok:#1a1d21;--open:#1a1d21;--rule:#1a1d21;--rule-strong:#1a1d21;--sunk:#ffffff;--surface:#ffffff;--warn:#1a1d21;color-scheme:light}
