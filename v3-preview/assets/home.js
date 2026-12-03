@@ -22,6 +22,9 @@ function labelToday() {
     state.append("Today · ", jump, " · ");
     const dayLink = row.querySelector("a").cloneNode(true);
     state.append(dayLink, " · " + row.dataset.address + " · ");
+    if (row.dataset.map) {
+      const map = document.createElement("a"); map.href = row.dataset.map; map.textContent = "Open in Google Maps"; state.append(map, " · ");
+    }
     const phone = row.dataset.phone;
     if (/^[+\d]/.test(phone)) {
       const call = document.createElement("a"); call.href = "tel:" + phone.replace(/[^+\d]/g, ""); call.textContent = phone.replace(/\d{4}/g, digits => digits.slice(0, 2) + " " + digits.slice(2)); state.append(call);
