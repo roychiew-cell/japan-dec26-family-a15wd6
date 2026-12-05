@@ -27,7 +27,7 @@ function labelToday() {
     }
     const phone = row.dataset.phone;
     if (/^[+\d]/.test(phone)) {
-      const call = document.createElement("a"); call.href = "tel:" + phone.replace(/[^+\d]/g, ""); call.textContent = phone.replace(/\d{4}/g, digits => digits.slice(0, 2) + " " + digits.slice(2)); state.append(call);
+      const call = document.createElement("a"); call.href = "tel:" + phone.replace(/[^+\d]/g, ""); call.textContent = phone; state.append(call);
     } else { state.append(phone); }
     state.append(" · Next fixed time: " + row.dataset.next);
   } else {
