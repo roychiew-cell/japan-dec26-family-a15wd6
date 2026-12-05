@@ -15,11 +15,11 @@ function search() {
   const variants = new Set([query]);
   synonyms.forEach(group => { if (group.some(word => query.includes(word))) group.forEach(word => variants.add(word)); });
   const matches = entries.filter(entry => {
-    const words = fold(entry.textContent).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+    const words = fold(entry.textContent + " " + (entry.dataset.k || "")).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
     return Array.from(variants).some(variant => variant.split(/\s+/).every(part => words.some(word => word.startsWith(part))));
   });
-  const count = document.createElement("p"); count.textContent = matches.length + " matches. The full list remains below."; output.append(count);
-  const list = document.createElement("ul"); matches.forEach(entry => list.append(entry.cloneNode(true))); output.append(list);
+  const count = document.createElement("p"); count.textContent = matches.length + (matches.length === 1 ? " match." : " matches.") + " The full list remains below."; output.append(count);
+  const list = document.createElement("ul"); list.className = "find-list compact-lines"; matches.forEach(entry => list.append(entry.cloneNode(true))); output.append(list);
 }
 input.addEventListener("input", search);
 reset.addEventListener("click", () => { input.value = ""; search(); });
