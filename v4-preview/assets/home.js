@@ -36,7 +36,10 @@ function labelToday() {
     todayLink.textContent = "Open today’s plans and address";
     state.append("Today · ", todayLink);
   } else {
-    state.textContent = current < "2026-12-15" ? "Open Days for the complete itinerary. Trip starts Tue 15 Dec." : "Trip dates have passed. The complete itinerary remains on Days.";
+    const itinerary = document.createElement("a");
+    itinerary.href = "itinerary.html";
+    itinerary.textContent = current < "2026-12-15" ? "Open the full itinerary." : "View the itinerary.";
+    state.append(current < "2026-12-15" ? "Trip starts Tue 15 Dec. " : "Our trip ran 15–29 December 2026. ", itinerary);
   }
 }
 labelToday();
