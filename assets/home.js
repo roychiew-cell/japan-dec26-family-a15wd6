@@ -30,8 +30,16 @@ function labelToday() {
       const call = document.createElement("a"); call.href = "tel:" + phone.replace(/[^+\d]/g, ""); call.textContent = phone; state.append(call);
     } else { state.append(phone); }
     state.append(" · Next fixed time: " + row.dataset.next);
+  } else if (current >= "2026-12-15" && current <= "2026-12-29") {
+    const todayLink = document.createElement("a");
+    todayLink.href = "day-" + current.slice(5) + ".html";
+    todayLink.textContent = "Open today’s plans and address";
+    state.append("Today · ", todayLink);
   } else {
-    state.textContent = current < "2026-12-15" ? "The complete itinerary is below. Trip starts Tue 15 Dec." : "Trip dates have passed. The complete itinerary remains below.";
+    const itinerary = document.createElement("a");
+    itinerary.href = "itinerary.html";
+    itinerary.textContent = current < "2026-12-15" ? "Open the full itinerary." : "View the itinerary.";
+    state.append(current < "2026-12-15" ? "Trip starts Tue 15 Dec. " : "Our trip ran 15–29 December 2026. ", itinerary);
   }
 }
 labelToday();

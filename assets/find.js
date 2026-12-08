@@ -7,7 +7,7 @@ const reset = document.createElement("button"); reset.type = "button"; reset.tex
 const output = document.createElement("div"); output.setAttribute("aria-live", "polite");
 box.append(label, input, reset, output);
 const entries = Array.from(document.querySelectorAll(".find-list li"));
-const synonyms = [["nappy", "nappies", "diaper", "diapers"], ["car seat", "child seat", "child seats"], ["hospital", "doctor", "clinic", "medical"], ["wifi", "wi-fi", "wi fi", "internet"], ["toilet", "toilets", "restroom", "bathroom"]];
+const synonyms = [["insurance", "insurer"], ["medicine", "medicines", "medication", "medications", "pills", "prescription"], ["esim", "e-sim", "sim"], ["nappy", "nappies", "diaper", "diapers"], ["car seat", "child seat", "child seats"], ["hospital", "doctor", "clinic", "medical"], ["wifi", "wi-fi", "wi fi", "internet"], ["toilet", "toilets", "restroom", "bathroom"]];
 const fold = text => text.normalize("NFKC").toLocaleLowerCase().replace(/[‐‑–—]/g, "-");
 function search() {
   output.replaceChildren();
