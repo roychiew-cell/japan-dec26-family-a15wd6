@@ -1,40 +1,51 @@
 "use strict";
-// Add labels only; every static day and its link remain in document order.
 function tripDate(now, zone) {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
   const get = type => parts.find(part => part.type === type).value;
   return get("year") + "-" + get("month") + "-" + get("day");
 }
-function labelToday() {
-  const now = new Date();
+function currentTripDate(now) {
+  now = new Date(now.getTime() - 4 * 60 * 60 * 1000);
   const singapore = tripDate(now, "Asia/Singapore");
   const tokyo = tripDate(now, "Asia/Tokyo");
   const special = ["2026-12-15", "2026-12-29"];
-  const current = special.includes(singapore) || special.includes(tokyo) ? singapore : tokyo;
+  return special.includes(singapore) || special.includes(tokyo) ? singapore : tokyo;
+}
+function labelToday(now = new Date()) {
+  const current = currentTripDate(now);
   const state = document.getElementById("date-state");
-  document.querySelectorAll(".day-state").forEach(label => { label.textContent = ""; });
-  const row = Array.from(document.querySelectorAll("[data-day]")).find(day => day.dataset.day === current);
+  const panel = document.getElementById("today-panel");
+  const days = Array.from(document.querySelectorAll("[data-day]"));
+  const row = days.find(day => day.dataset.day === current);
+  document.querySelectorAll("[data-pretrip]").forEach(block => { block.hidden = current >= "2026-12-15"; });
+  days.forEach(day => {
+    day.hidden = day !== row;
+    day.querySelector(".day-state").textContent = "";
+  });
+  panel.hidden = !row;
+  document.getElementById("main").classList.toggle("on-trip", Boolean(row));
   state.replaceChildren();
   if (row) {
-    row.querySelector(".day-state").textContent = "Today · ";
     const jump = document.createElement("a");
-    jump.href = "#" + row.id; jump.textContent = "Jump to today";
-    state.append("Today · ", jump, " · ");
-    const dayLink = row.querySelector("a").cloneNode(true);
-    state.append(dayLink, " · " + row.dataset.address + " · ");
-    if (row.dataset.map) {
-      const map = document.createElement("a"); map.href = row.dataset.map; map.textContent = "Open in Google Maps"; state.append(map, " · ");
+    jump.href = "#today-panel";
+    jump.textContent = "Open today’s plans";
+    state.append(jump);
+    const anchors = Array.from(row.querySelectorAll("[data-fixed-at]"));
+    const next = anchors.filter(item => Number(item.dataset.fixedAt) >= now.getTime()).sort((a, b) => Number(a.dataset.fixedAt) - Number(b.dataset.fixedAt))[0];
+    let label = "No later fixed time today; open the day for plans.";
+    if (next) {
+      label = (next.dataset.fixedLabel.includes("(our estimate; van not booked)") ? "Next: " : "Next fixed time: ") + next.dataset.fixedLabel;
+    } else {
+      const followingDate = new Date(current + "T00:00:00Z");
+      followingDate.setUTCDate(followingDate.getUTCDate() + 1);
+      const following = days.find(day => day.dataset.day === followingDate.toISOString().slice(0, 10));
+      const first = following && Array.from(following.querySelectorAll("[data-fixed-at]")).sort((a, b) => Number(a.dataset.fixedAt) - Number(b.dataset.fixedAt))[0];
+      if (first && Number(first.dataset.fixedAt) >= now.getTime() && Number(first.dataset.fixedAt) - now.getTime() <= 8 * 60 * 60 * 1000) {
+        const date = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(followingDate).replace(",", "");
+        label = "Next (" + date + "): " + first.dataset.fixedLabel;
+      }
     }
-    const phone = row.dataset.phone;
-    if (/^[+\d]/.test(phone)) {
-      const call = document.createElement("a"); call.href = "tel:" + phone.replace(/[^+\d]/g, ""); call.textContent = phone; state.append(call);
-    } else { state.append(phone); }
-    state.append(" · Next fixed time: " + row.dataset.next);
-  } else if (current >= "2026-12-15" && current <= "2026-12-29") {
-    const todayLink = document.createElement("a");
-    todayLink.href = "day-" + current.slice(5) + ".html";
-    todayLink.textContent = "Open today’s plans and address";
-    state.append("Today · ", todayLink);
+    row.querySelector(".next-fixed").textContent = label;
   } else {
     const itinerary = document.createElement("a");
     itinerary.href = "itinerary.html";
@@ -43,4 +54,4 @@ function labelToday() {
   }
 }
 labelToday();
-window.addEventListener("pageshow", labelToday);
+window.addEventListener("pageshow", () => labelToday());
