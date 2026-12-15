@@ -18,6 +18,7 @@ function labelToday(now = new Date()) {
   const days = Array.from(document.querySelectorAll("[data-day]"));
   const row = days.find(day => day.dataset.day === current);
   document.querySelectorAll("[data-pretrip]").forEach(block => { block.hidden = current >= "2026-12-15"; });
+  document.querySelectorAll(".transfer-notice").forEach(block => { block.hidden = current > "2026-12-15"; });
   days.forEach(day => {
     day.hidden = day !== row;
     day.querySelector(".day-state").textContent = "";
@@ -40,7 +41,7 @@ function labelToday(now = new Date()) {
       followingDate.setUTCDate(followingDate.getUTCDate() + 1);
       const following = days.find(day => day.dataset.day === followingDate.toISOString().slice(0, 10));
       const first = following && Array.from(following.querySelectorAll("[data-fixed-at]")).sort((a, b) => Number(a.dataset.fixedAt) - Number(b.dataset.fixedAt))[0];
-      if (first && Number(first.dataset.fixedAt) >= now.getTime() && Number(first.dataset.fixedAt) - now.getTime() <= 8 * 60 * 60 * 1000) {
+      if (first && Number(first.dataset.fixedAt) >= now.getTime()) {
         const date = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(followingDate).replace(",", "");
         label = "Next (" + date + "): " + first.dataset.fixedLabel;
       }
@@ -55,3 +56,5 @@ function labelToday(now = new Date()) {
 }
 labelToday();
 window.addEventListener("pageshow", () => labelToday());
+// A page left open overnight must not keep showing yesterday.
+document.addEventListener("visibilitychange", () => { if (!document.hidden) labelToday(); });
