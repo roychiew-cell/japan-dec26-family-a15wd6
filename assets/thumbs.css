@@ -1,0 +1,4 @@
+a.restaurant-name.has-thumb{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:12px;align-content:center;min-height:92px}
+a.restaurant-name.has-thumb .name-thumb{grid-column:1;grid-row:1/span 2;width:76px;height:76px;object-fit:cover;border-radius:12px;background:rgba(127,145,150,.14);align-self:center}
+a.restaurant-name.has-thumb .name-label{grid-column:2;grid-row:1;align-self:end}
+a.restaurant-name.has-thumb .name-note{grid-column:2;grid-row:2;align-self:start}
