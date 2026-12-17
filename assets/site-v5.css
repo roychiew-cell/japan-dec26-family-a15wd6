@@ -1184,3 +1184,11 @@ a:visited{color:#000}
 }
 
 @media print{.day-rail,.segment,.driver-close,.home-do{display:none}:root,.day-driver:target{--ice:#fff;--pine:#fff;--on-pine:#000}.day-driver:target{position:static;overflow:visible}html:has(.day-driver:target){overflow:visible}}
+
+/* Fri 18 Dec stop list on the home card */
+.stop-list { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 1.1rem; }
+.stop-list li { border-top: 1px solid rgba(128,128,128,.3); padding-top: .8rem; }
+.stop-list li p { margin: .25rem 0; }
+.stop-list .stop-time { font-weight: 600; }
+.stop-list .photo { margin: .6rem 0 .3rem; max-width: 26rem; }
+.stop-list .photo img { width: 100%; height: auto; max-height: 15rem; object-fit: cover; border-radius: .5rem; }
